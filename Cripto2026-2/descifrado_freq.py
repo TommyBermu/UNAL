@@ -12,20 +12,63 @@
 
 # frecuencias relativas de las letras (en %) del inglés. Fuente: Stallings Fig 3.5
 FREC_INGLES = {
-    "E": 12.70, "T": 9.06, "A": 8.17, "O": 7.51, "I": 6.97, "N": 6.75,
-    "S": 6.33, "H": 6.09, "R": 5.99, "D": 4.25, "L": 4.03, "C": 2.78,
-    "U": 2.76, "M": 2.41, "W": 2.36, "F": 2.23, "G": 2.02, "Y": 1.97,
-    "P": 1.93, "B": 1.49, "V": 0.98, "K": 0.77, "J": 0.15, "X": 0.15,
-    "Q": 0.10, "Z": 0.07,
+    "E": 12.70,
+    "T": 9.06,
+    "A": 8.17,
+    "O": 7.51,
+    "I": 6.97,
+    "N": 6.75,
+    "S": 6.33,
+    "H": 6.09,
+    "R": 5.99,
+    "D": 4.25,
+    "L": 4.03,
+    "C": 2.78,
+    "U": 2.76,
+    "M": 2.41,
+    "W": 2.36,
+    "F": 2.23,
+    "G": 2.02,
+    "Y": 1.97,
+    "P": 1.93,
+    "B": 1.49,
+    "V": 0.98,
+    "K": 0.77,
+    "J": 0.15,
+    "X": 0.15,
+    "Q": 0.10,
+    "Z": 0.07,
 }
 
 # frecuencias relativas de las letras (en %) del castellano
 FREC_ESPANOL = {
-    "E": 13.68, "A": 12.53, "O": 8.68, "S": 7.98, "R": 6.87, "N": 6.71,
-    "I": 6.25, "D": 5.86, "L": 4.97, "C": 4.68, "T": 4.63, "U": 3.93,
-    "M": 3.15, "P": 2.51, "B": 1.42, "G": 1.01, "V": 0.90, "Y": 0.90,
-    "Q": 0.88, "H": 0.70, "F": 0.69, "Z": 0.52, "J": 0.44, "X": 0.22,
-    "W": 0.02, "K": 0.01, "Ñ": 0.31,
+    "E": 13.68,
+    "A": 12.53,
+    "O": 8.68,
+    "S": 7.98,
+    "R": 6.87,
+    "N": 6.71,
+    "I": 6.25,
+    "D": 5.86,
+    "L": 4.97,
+    "C": 4.68,
+    "T": 4.63,
+    "U": 3.93,
+    "M": 3.15,
+    "P": 2.51,
+    "B": 1.42,
+    "G": 1.01,
+    "V": 0.90,
+    "Y": 0.90,
+    "Q": 0.88,
+    "H": 0.70,
+    "F": 0.69,
+    "Z": 0.52,
+    "J": 0.44,
+    "X": 0.22,
+    "W": 0.02,
+    "K": 0.01,
+    "Ñ": 0.31,
 }
 
 # digramas más comunes de cada idioma, en orden de frecuencia (el primero es el más común)
@@ -59,7 +102,7 @@ def frecuencia_letras(texto):
 def frecuencia_digramas(texto):
     conteo = dict()
     for i in range(len(texto) - 1):
-        par = texto[i:i + 2]
+        par = texto[i : i + 2]
         conteo[par] = conteo.get(par, 0) + 1
     return conteo
 
@@ -93,7 +136,9 @@ def afinar_con_digramas(mapeo, digramas_cifrado, digramas_idioma):
     # se asigna cada letra del digrama cifrado a la letra correspondiente del objetivo
     mapeo[mas_comun[0]] = objetivo[0].lower()
     mapeo[mas_comun[1]] = objetivo[1].lower()
-    print(f"Digrama más común del cifrado: {mas_comun} -> se propone '{objetivo.lower()}'")
+    print(
+        f"Digrama más común del cifrado: {mas_comun} -> se propone '{objetivo.lower()}'"
+    )
     return mapeo
 
 
