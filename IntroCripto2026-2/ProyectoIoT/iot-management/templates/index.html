@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Monitor IoT ESP-IDF</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <h1>Monitor IoT ESP-IDF</h1>
+      </div>
+      <div class="topbar-actions">
+        <span id="live-pill" class="live-pill connecting">
+          <span class="pulse-dot"></span>
+          <span id="live-pill-text">Conectando...</span>
+        </span>
+        <button id="btn-sync" class="btn btn-primary" type="button">Sincronizar GitHub</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="warning-banner" class="alert-banner hidden" role="alert"></div>
+
+    <!-- 1. Última versión de ESP-IDF en GitHub -->
+    <section class="card" aria-labelledby="github-title">
+      <div class="card-head">
+        <div>
+          <span class="label">Última versión publicada en GitHub (espressif/esp-idf)</span>
+          <div class="title-inline">
+            <h2 id="github-title">ESP-IDF</h2>
+            <span id="gh-version-badge" class="version-pill">Cargando...</span>
+            <span id="gh-published-at" class="muted">--</span>
+          </div>
+        </div>
+        <a id="gh-release-link" href="https://github.com/espressif/esp-idf/releases/latest" target="_blank" rel="noopener noreferrer" class="link-btn">
+          Ver en GitHub ↗
+        </a>
+      </div>
+
+      <div class="hash-box primary">
+        <div class="hash-head">
+          <span>Hash Commit Git oficial en GitHub</span>
+          <button class="copy-btn" data-copy-target="gh-commit-sha" type="button">Copiar</button>
+        </div>
+        <code id="gh-commit-sha" class="hash-code">Consultando GitHub...</code>
+      </div>
+
+      <div class="sub-hash">
+        <span>SHA-256 del paquete release:</span>
+        <code id="gh-sha256" class="hash-inline">--</code>
+      </div>
+    </section>
+
+    <!-- 2. Comparación con el dispositivo ESP32 -->
+    <section class="card" aria-labelledby="comparison-title">
+      <div class="card-head">
+        <div>
+          <span class="label">Comparación de hash recibida del dispositivo IoT</span>
+          <h2 id="comparison-title">Estado del ESP32</h2>
+        </div>
+        <span id="comparison-timestamp" class="timestamp-pill hidden">--</span>
+      </div>
+
+      <div id="device-tabs" class="device-tabs hidden"></div>
+
+      <div id="comparison-empty" class="empty-state">
+        <p>Esperando reportes del ESP32 en <code id="endpoint-hint">POST /iot/report</code>...</p>
+      </div>
+
+      <div id="comparison-content" class="hidden">
+        <div id="verdict-banner" class="verdict-banner">
+          <div class="verdict-top">
+            <span id="verdict-badge" class="status-badge">--</span>
+            <strong id="verdict-device-id" class="mono">--</strong>
+            <span id="verdict-version" class="version-chip">--</span>
+          </div>
+          <p id="verdict-reason" class="verdict-reason">--</p>
+        </div>
+
+        <div class="diff-grid">
+          <div class="hash-box">
+            <div class="hash-head">
+              <span id="cmp-device-hash-label">Hash enviado por el ESP32</span>
+              <button class="copy-btn" data-copy-target="cmp-device-hash" type="button">Copiar</button>
+            </div>
+            <code id="cmp-device-hash" class="hash-code">--</code>
+          </div>
+
+          <div id="diff-operator" class="diff-operator" aria-hidden="true">≠</div>
+
+          <div class="hash-box">
+            <div class="hash-head">
+              <span id="cmp-github-hash-label">Hash oficial en GitHub</span>
+              <button class="copy-btn" data-copy-target="cmp-github-hash" type="button">Copiar</button>
+            </div>
+            <code id="cmp-github-hash" class="hash-code">--</code>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Vulnerabilidades o Cambios de Versión -->
+    <section class="card" aria-labelledby="vuln-heading">
+      <div class="card-head">
+        <div>
+          <span id="vuln-eyebrow" class="label">Seguridad / Cambios de versión</span>
+          <h2 id="vuln-heading">Vulnerabilidades de la versión</h2>
+        </div>
+        <div id="vuln-severity-summary" class="severity-summary hidden">
+          <span class="sev-pill CRITICAL">Críticas: <strong id="sev-cnt-critical">0</strong></span>
+          <span class="sev-pill HIGH">Altas: <strong id="sev-cnt-high">0</strong></span>
+          <span class="sev-pill MEDIUM">Medias: <strong id="sev-cnt-medium">0</strong></span>
+          <span class="sev-pill LOW">Bajas: <strong id="sev-cnt-low">0</strong></span>
+        </div>
+      </div>
+
+      <div id="vuln-container">
+        <div class="empty-state">
+          <p>Si el dispositivo está <strong>DESACTUALIZADO</strong>, aquí se listarán sus vulnerabilidades CVE o los cambios hacia la última versión.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Historial de comparaciones -->
+    <section class="card" aria-labelledby="history-heading">
+      <div class="card-head">
+        <div>
+          <span class="label">Registro en tiempo real</span>
+          <h2 id="history-heading">Historial de comparaciones</h2>
+        </div>
+        <div class="history-actions">
+          <span id="history-count-label" class="muted">0 registros</span>
+          <button id="btn-clear-history" class="link-btn danger" type="button">Limpiar</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="history-table">
+          <thead>
+            <tr>
+              <th>Fecha y Hora</th>
+              <th>Dispositivo</th>
+              <th>Versión</th>
+              <th>Hash Recibido</th>
+              <th>Estado</th>
+              <th>Resultado</th>
+            </tr>
+          </thead>
+          <tbody id="history-tbody">
+            <tr class="empty-row">
+              <td colspan="6">Sin reportes registrados todavía.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

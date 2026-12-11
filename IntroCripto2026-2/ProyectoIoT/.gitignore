@@ -1,0 +1,20 @@
+# ESP-IDF (se regeneran al compilar)
+**/build/
+**/managed_components/
+sdkconfig.old
+
+# Restos de la plantilla hello_world de ESP-IDF
+sdkconfig.ci
+pytest_hello_world.py
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Datos locales del servidor
+iot-management/data/*.db
+iot-management/data/*.db-journal
+
+# Paquete portable
+proyecto_portable.zip
