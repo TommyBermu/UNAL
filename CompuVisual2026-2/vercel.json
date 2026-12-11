@@ -1,0 +1,14 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/CumbreRush",
+      "destination": "https://proyecto-final-compu-visual.vercel.app/"
+    },
+    {
+      "source": "/CumbreRush/:path*",
+      "destination": "https://proyecto-final-compu-visual.vercel.app/"
+    }
+  ]
+}

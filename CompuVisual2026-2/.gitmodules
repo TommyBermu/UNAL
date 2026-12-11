@@ -1,0 +1,4 @@
+[submodule "CumbreRush"]
+	path = CumbreRush
+	url = https://github.com/DanielAlfonsoCely/proyecto-final-compu-visual.git
+	branch = main
