@@ -1,0 +1,4 @@
+[submodule "CompuVisual2026-2/CumbreRush"]
+	path = CompuVisual2026-2/CumbreRush
+	url = git@github.com:DanielAlfonsoCely/proyecto-final-compu-visual.git
+	branch = main
